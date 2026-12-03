@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little something for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f5;--surface:#ffffff;--ink:#3a1f34;--soft:#7a5a72;--pink:#f4a6c0;--berry:#b03a75;--lav:#e6dcff;--mint:#cdefe0;--peach:#ffd9bf;--line:#f2cfdc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#241322;--surface:#341d31;--ink:#ffe9f1;--soft:#d3b3c6;--pink:#c9537f;--berry:#ff8fbc;--lav:#4a3a73;--mint:#25594a;--peach:#6b4130;--line:#5a3556}}
+:root[data-theme="dark"]{--bg:#241322;--surface:#341d31;--ink:#ffe9f1;--soft:#d3b3c6;--pink:#c9537f;--berry:#ff8fbc;--lav:#4a3a73;--mint:#25594a;--peach:#6b4130;--line:#5a3556}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Nunito,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,button,.tab{font-family:Fredoka,Nunito,system-ui,sans-serif}
+h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.05;margin:.2em 0;font-weight:600}
+h2{font-size:1.7rem;margin:.2em 0}
+p{max-width:60ch}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;padding:12px;background:var(--bg);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.tab{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 16px;font-size:1rem;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--berry);border-color:var(--berry);color:#fff}
+.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:12px 18px 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:28px;padding:20px;margin:16px 0}
+.card.l{background:var(--lav)}.card.m{background:var(--mint)}.card.p{background:var(--peach)}
+.btn{background:var(--berry);color:#fff;border:0;border-radius:99px;padding:12px 22px;font-size:1.05rem;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.94)}
+.btn.alt{background:var(--surface);color:var(--ink);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hero-emoji{font-size:4.5rem;display:inline-block;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+input[type=text]{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:10px 16px;font:inherit;width:min(100%,260px)}
+input[type=range]{width:100%;accent-color:var(--berry)}
+#face{font-size:4rem;text-align:center;transition:transform .2s}
+#msg{min-height:3.2em}
+#arena{position:relative;height:340px;border-radius:28px;background:linear-gradient(var(--lav),var(--mint));overflow:hidden;touch-action:manipulation;border:2px solid var(--line)}
+.bub{position:absolute;bottom:-70px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;font-size:1.6rem;background:radial-gradient(circle at 30% 30%,#fff9,var(--pink));animation:rise linear forwards;padding:0}
+@keyframes rise{to{transform:translateY(-440px)}}
+.pop{animation:pop .25s forwards!important}
+@keyframes pop{to{transform:scale(1.8);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;transition:transform .35s;z-index:50;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.breath{width:150px;height:150px;border-radius:50%;background:var(--pink);margin:18px auto;display:grid;place-items:center;font-family:Fredoka;color:#3a1f34;font-size:1.1rem;transition:transform 4s ease-in-out}
+.chk{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--berry)}
+.chk.done span{text-decoration:line-through;opacity:.6}
+.fl{position:fixed;pointer-events:none;z-index:40;font-size:1.6rem;animation:fly 1.8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.bgh{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgh i{position:absolute;bottom:-40px;font-style:normal;opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg)}}
+nav,main{position:relative;z-index:1}
+nav{z-index:20}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="bgh" id="bgh" aria-hidden="true"></div>
+<nav role="tablist" aria-label="Pages">
+<button class="tab" role="tab" aria-selected="true" data-p="1">Hey you</button>
+<button class="tab" role="tab" aria-selected="false" data-p="2">Play</button>
+<button class="tab" role="tab" aria-selected="false" data-p="3">Cozy corner</button>
+</nav>
+<main>
+
+<section id="p1" class="on">
+<div class="hero-emoji">🌸</div>
+<h1 id="hello">Hey, bestie</h1>
+<p>Someone who cares about you built this tiny website for one reason: to turn a bored, crampy day into a softer one. No rush, no pressure. Just poke around.</p>
+<div class="card">
+<label for="nm"><b>What should I call you?</b></label>
+<div class="row" style="margin-top:8px"><input id="nm" type="text" placeholder="Your name" maxlength="20"><button class="btn" id="setnm">Say hi</button></div>
+</div>
+<div class="card l">
+<h2>How is your body today?</h2>
+<div id="face">😐</div>
+<input type="range" id="mood" min="0" max="4" value="2" aria-label="How you feel">
+<p id="msg" style="margin-bottom:0">Slide to tell me. Honest answers only.</p>
+</div>
+<div class="card p">
+<h2>Real talk</h2>
+<p style="margin:0">Being tired, moody, hungry or just done with everything on your period is completely normal. You don’t have to be productive today. Resting is the whole job.</p>
+</div>
+<button class="btn" data-go="2">Let’s play something</button>
+</section>
+
+<section id="p2">
+<h1>Pop the boredom</h1>
+<p>Catch the bubbles before they float away. Every few pops, you get a compliment you absolutely deserve.</p>
+<div class="row" style="margin:10px 0"><b>Popped: <span id="score">0</span></b><button class="btn alt" id="clr">Reset</button></div>
+<div id="arena" aria-label="Bubble game"></div>
+
+<div class="card m">
+<h2>Joke machine</h2>
+<p id="joke">Tap the button. I promise they’re terrible in a good way.</p>
+<button class="btn" id="jk">Tell me a joke</button>
+</div>
+
+<div class="card l">
+<h2>Would you rather</h2>
+<p id="wyr">Choose wisely, there are no wrong answers.</p>
+<div class="row"><button class="btn alt" id="wa">Option A</button><button class="btn alt" id="wb">Option B</button></div>
+<button class="btn" id="wn" style="margin-top:12px">Next question</button>
+</div>
+</section>
+
+<section id="p3">
+<h1>Cozy corner</h1>
+<p>Everything here is about being gentle with yourself.</p>
+
+<div class="card p">
+<h2>Breathe with me</h2>
+<div class="breath" id="br">Ready?</div>
+<div class="row" style="justify-content:center"><button class="btn" id="bs">Start</button></div>
+</div>
+
+<div class="card">
+<h2>Comfort checklist</h2>
+<label class="chk"><input type="checkbox"><span>Heating pad on the belly 🔥</span></label>
+<label class="chk"><input type="checkbox"><span>A big glass of warm water 💧</span></label>
+<label class="chk"><input type="checkbox"><span>Something chocolatey 🍫</span></label>
+<label class="chk"><input type="checkbox"><span>Comfy clothes and a blanket 🧸</span></label>
+<label class="chk"><input type="checkbox"><span>A show or song you love 🎧</span></label>
+<p id="cdone" style="margin:10px 0 0"></p>
+</div>
+
+<div class="card m">
+<h2>Can’t decide what to eat?</h2>
+<p id="snack" style="font-size:1.3rem;margin:.3em 0">🍫 ?</p>
+<button class="btn" id="sn">Pick my snack</button>
+</div>
+
+<div class="card l" style="text-align:center">
+<h2>A hug, delivered</h2>
+<p style="margin:0 auto 14px">Tap as many times as you need.</p>
+<button class="btn" id="hug">Send hug 🤗</button>
+<p id="hugs" style="margin:12px auto 0"></p>
+</div>
+</section>
+
+</main>
+<div id="toast" role="status"></div>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},$$=function(s){return document.querySelectorAll(s)};
+var name="bestie";
+var comps=["You’re stronger than any cramp.","Your smile could fix a bad day.","You’re funny without even trying.","The world is better with you in it.","You handle hard days like a legend.","You’re a good friend, and it shows.","Even tired, you’re wonderful.","You deserve every cozy thing today."];
+var jokes=["Why did the cookie go to the doctor? It felt crumby.","What do you call a sleepy dinosaur? A dino-snore.","Why can’t you trust stairs? They’re always up to something.","I told my heating pad a secret. It was warm about it.","Why did the chocolate feel better? It finally melted its problems away.","What’s a pillow’s favorite music? Sleep hop."];
+var wyr=[["Eat a whole pizza alone","Have unlimited ice cream for a week"],["Be a cat for a day, napping everywhere","Be a dog for a day, getting belly rubs"],["Have a personal chef","Have a personal masseuse"],["Live in a cozy treehouse","Live in a tiny castle"],["Binge your favorite show all day","Sleep with zero interruptions for 12 hours"],["Never do homework again","Never wash dishes again"]];
+var snacks=["🍫 Dark chocolate squares","🍜 Hot instant noodles","🍦 A scoop of ice cream","🍌 Banana with peanut butter","🍵 Warm milk or masala chai","🍪 Fresh cookies","🥣 Warm khichdi comfort bowl","🍓 Fruit and a little chocolate"];
+var faces=[["😭","Ugh, that sounds rough. Tea, heat, blanket, and zero guilt about resting."],["😣","Hard day. Be extra gentle with yourself and take it slow."],["😐","Just okay is fine. Maybe the games on the next page help."],["🙂","Nice, a little sunshine! Let’s keep it going."],["😄","Yay! Go celebrate with some chocolate."]];
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("show")},2600)}
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function burst(list,n){for(var i=0;i<n;i++){var s=document.createElement("span");s.className="fl";s.textContent=rnd(list);s.style.left=(30+Math.random()*40)+"vw";s.style.top="60vh";s.style.setProperty("--x",(Math.random()*300-150)+"px");s.style.setProperty("--y",(-Math.random()*400-80)+"px");s.style.setProperty("--r",(Math.random()*360-180)+"deg");document.body.appendChild(s);setTimeout(function(e){e.remove()}.bind(null,s),1900)}}
+function show(p){$$("section").forEach(function(s){s.classList.remove("on")});$("#p"+p).classList.add("on");$$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.p==p)});window.scrollTo(0,0);game(p==2)}
+$$(".tab").forEach(function(t){t.onclick=function(){show(t.dataset.p)}});
+$$("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+$("#setnm").onclick=function(){var v=$("#nm").value.trim();if(v){name=v;$("#hello").textContent="Hey, "+name;burst(["💖","🌸","✨"],14)}};
+$("#mood").oninput=function(){var f=faces[this.value];$("#face").textContent=f[0];$("#face").style.transform="scale(1.2)";setTimeout(function(){$("#face").style.transform=""},200);$("#msg").textContent=f[1]};
+var bg=$("#bgh");for(var i=0;i<12;i++){var h=document.createElement("i");h.textContent=rnd(["💗","🌸","✨","🫧"]);h.style.left=Math.random()*100+"%";h.style.fontSize=(16+Math.random()*20)+"px";h.style.animationDuration=(12+Math.random()*14)+"s";h.style.animationDelay=(-Math.random()*20)+"s";bg.appendChild(h)}
+var score=0,timer=null,arena=$("#arena");
+function spawn(){var b=document.createElement("button");var d=44+Math.random()*34;b.className="bub";b.style.width=b.style.height=d+"px";b.style.left=Math.random()*(arena.clientWidth-d)+"px";b.style.animationDuration=(4+Math.random()*3)+"s";b.textContent=rnd(["💗","⭐","🌸","🍫","✨"]);b.setAttribute("aria-label","Pop bubble");
+b.onclick=function(){if(b.classList.contains("pop"))return;b.classList.add("pop");score++;$("#score").textContent=score;if(score%5===0)toast(rnd(comps));if(score%15===0)burst(["🎉","💖","🌸"],18);setTimeout(function(){b.remove()},260)};
+b.onanimationend=function(e){if(e.animationName==="rise")b.remove()};arena.appendChild(b)}
+function game(on){clearInterval(timer);timer=null;if(on)timer=setInterval(spawn,650)}
+$("#clr").onclick=function(){score=0;$("#score").textContent=0;arena.innerHTML=""};
+$("#jk").onclick=function(){$("#joke").textContent=rnd(jokes)};
+var cur=null;function nextQ(){cur=rnd(wyr);$("#wyr").textContent="Which one?";$("#wa").textContent=cur[0];$("#wb").textContent=cur[1]}
+$("#wn").onclick=nextQ;
+$("#wa").onclick=$("#wb").onclick=function(){if(cur)toast("Great choice, "+name+"!")};
+var bt=null,on=false;
+$("#bs").onclick=function(){var br=$("#br"),b=this;if(on){clearInterval(bt);on=false;br.style.transform="";br.textContent="Ready?";b.textContent="Start";return}
+on=true;b.textContent="Stop";var inh=true;function step(){br.textContent=inh?"Breathe in":"Breathe out";br.style.transform=inh?"scale(1.5)":"scale(1)";inh=!inh}step();bt=setInterval(step,4000)};
+function chk(){var n=$$(".chk input:checked").length;$$(".chk").forEach(function(l){l.classList.toggle("done",l.querySelector("input").checked)});$("#cdone").textContent=n===5?"All done. You’re officially taking great care of yourself 💖":n+" of 5 done";if(n===5)burst(["💖","🍫","🧸"],20)}
+$$(".chk input").forEach(function(i){i.onchange=chk});
+$("#sn").onclick=function(){$("#snack").textContent=rnd(snacks)};
+var hc=0;$("#hug").onclick=function(){hc++;burst(["🤗","💗","🫂","✨"],12);$("#hugs").textContent=hc+" hug"+(hc>1?"s":"")+" sent. "+rnd(["Feeling any better?","Still going strong.","There’s plenty more.","You’re loved."])};
+nextQ();
+})();
+</script>
+</body>
+</html>
